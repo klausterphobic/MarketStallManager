@@ -1,0 +1,17 @@
+========================================
+   LOCAL PUBLIC MARKET OFFICE
+   Stall Rental Payment Receipt
+========================================
+Receipt No. : P5
+Date        : 2026-11-30
+Cashier     : Market Administrator
+----------------------------------------
+Vendor      : V1 - Maria Santos
+Stall       : S1 (Section A)
+Business    : Fresh Vegetables
+Period      : January 2027 rent
+Paid Until  : 2027-01-15
+----------------------------------------
+Amount Paid : PHP 3,000.00
+========================================
+This is a system-generated receipt.

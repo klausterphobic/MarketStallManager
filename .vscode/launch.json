@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Console App (External)",
+            "request": "launch",
+            "mainClass": "console.ConsoleMain",
+            "console": "externalTerminal"
+        }
+    ]
+}

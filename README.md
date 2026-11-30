@@ -95,13 +95,12 @@ To develop a functional, offline-first Java console application that automates v
    * **Staff:** Username `staff` | Password `staff123`
 
 ## 11. Sample Screenshots
-> *Note: Place captured terminal screenshots inside the `screenshots/` folder and update the filenames below if needed.*
 
-* `screenshots/01_login_screen.png` — Role selection (`Admin` / `Staff`) and credential authentication prompt.
-* `screenshots/02_dashboard.png` — Live occupancy statistics, monthly collection summary, overdue vendor list, and renewal alerts.
-* `screenshots/03_stall_management.png` — Polymorphic stall directory showing base rates vs. computed rents and vendor assignments.
-* `screenshots/04_payment_receipt.png` — Recording a rental payment and generating an official `.txt` receipt.
-* `screenshots/05_permit_tracking.png` — Permit registry displaying `VALID`, `EXPIRING`, and `EXPIRED` status badges.
+![Login Screen](screenshots/01_login_screen.png) — Role selection (`Admin` / `Staff`) and credential authentication prompt.
+![Dashboard](screenshots/02_dashboard.png) — Live occupancy statistics, monthly collection summary, overdue vendor list, and renewal alerts.
+![Stall List](screenshots/03_stall_management.png) — Polymorphic stall directory showing base rates vs. computed rents and vendor assignments.
+![Payment Receipt](screenshots/04_payment_receipt.png) — Recording a rental payment and generating an official `.txt` receipt.
+![Permit Tracker](05_permit_tracking.png) — Permit registry displaying `VALID`, `EXPIRING`, and `EXPIRED` status badges.
 
 ## 12. Known Limitations
 1. **Local CSV Storage Only:** Uses flat CSV files (`data/*.csv`) rather than a relational DBMS (MySQL/SQLite); designed for single-user offline desktop operation without concurrent multi-terminal locking.
