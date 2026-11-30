@@ -373,7 +373,81 @@ public class MarketManager {
         fileHandler.saveUsers(users);
     }
 
-        // -------------------------------------------------------------- helpers
+    // -------------------------------------------------------------- reports
+
+    public List<OverdueRecord> getOverdueRecords() {
+        List<OverdueRecord> list = new ArrayList<>();
+        LocalDate today = LocalDate.now();
+        for (Vendor v : vendors) {
+            if (v.getPaidUntil() == null) continue;
+            if (!v.getPaidUntil().isBefore(today)) continue;
+            Stall s = v.getStallId() == null ? null : findStall(v.getStallId());
+            if (s == null) continue;
+            long days = ChronoUnit.DAYS.between(v.getPaidUntil(), today);
+            long periods;
+            if ("DAILY".equalsIgnoreCase(s.getBillingType())) {
+                periods = Math.max(1, days);
+            } else {
+                long months = ChronoUnit.MONTHS.between(v.getPaidUntil(), today);
+                if (v.getPaidUntil().plusMonths(months).isBefore(today)) months++;
+                periods = Math.max(1, months);
+            }
+            double amount = periods * s.computeRent();
+            list.add(new OverdueRecord(v, s, amount, days, periods));
+        }
+        list.sort((a, b) -> {
+            int c = Double.compare(b.getAmount(), a.getAmount());
+            return c != 0 ? c : Long.compare(b.getDaysOverdue(), a.getDaysOverdue());
+        });
+        return list;
+    }
+
+    public List<Permit> getPermitsNeedingRenewal(int days) {
+        LocalDate today = LocalDate.now();
+        List<Permit> list = new ArrayList<>();
+        for (Permit p : permits) {
+            long d = ChronoUnit.DAYS.between(today, p.getExpiryDate());
+            if (d <= days) list.add(p);
+        }
+        list.sort(Comparator.comparing(Permit::getExpiryDate));
+        return list;
+    }
+
+    public int[] getOccupancySummary() {
+        int total = stalls.size();
+        int occupied = 0;
+        for (Stall s : stalls) if (s.isOccupied()) occupied++;
+        return new int[]{total, occupied, total - occupied};
+    }
+
+    public double getCollectedThisMonth() {
+        YearMonth now = YearMonth.now();
+        double sum = 0;
+        for (Payment p : payments) {
+            if (YearMonth.from(p.getPaymentDate()).equals(now)) sum += p.getAmount();
+        }
+        return sum;
+    }
+
+    public List<Payment> getPaymentsThisMonth() {
+        YearMonth now = YearMonth.now();
+        List<Payment> list = new ArrayList<>();
+        for (Payment p : payments) {
+            if (YearMonth.from(p.getPaymentDate()).equals(now)) list.add(p);
+        }
+        list.sort(Comparator.comparing(Payment::getPaymentDate));
+        return list;
+    }
+
+    public void exportReport(String path, List<String> headers, List<String[]> rows)
+            throws DataFileException {
+        List<String> lines = new ArrayList<>();
+        lines.add(String.join(",", headers));
+        for (String[] r : rows) lines.add(String.join(",", r));
+        fileHandler.exportCsv(path, lines);
+    }
+
+    // -------------------------------------------------------------- helpers
 
     private void recalculatePaidUntil() {
         for (Vendor v : vendors) v.setPaidUntil(null);
